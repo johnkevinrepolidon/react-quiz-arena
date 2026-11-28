@@ -17,8 +17,10 @@ P4: A, because "A string of HTML" is the wrong answer, so the points stay 0 / 12
 Actually: The points stayed at 0 / 120. "A string of HTML" turned red, "JSX that describes the UI" turned green, and the other two options faded. The options could no longer be clicked. My prediction was correct.
 P5: B, because when the click handler runs, the Next button has not been rendered yet, so nextRef.current is null and calling .focus() on it throws an error about null.
 Actually: The Console showed "Cannot read properties of null (reading 'focus')". At click time the Next button isn't in the DOM yet, because it only renders after the answer state updates, so nextRef.current was null. My prediction was correct.
-P6:
-P7:
+P6: B. The status becomes finished, App stops showing <Timer>, and React runs the effect's cleanup.
+Actually: The interval stopped when the game ended. The status became finished, App stopped rendering <Timer>, and React ran the effect's cleanup, which called clearInterval. My prediction was correct.
+P7: C. 0: the timer freezes
+Actually: The timer did not freeze. It counted down 2 seconds for every real second. Without the cleanup, StrictMode ran the effect twice in development and the first interval was never cleared, so two intervals were both dispatching tick every second. My prediction was wrong, because I thought the timer would freeze, but the missing cleanup left an extra interval running.
 P8:
 P9:
 P10:
