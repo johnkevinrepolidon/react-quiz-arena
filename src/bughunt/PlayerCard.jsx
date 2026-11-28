@@ -5,8 +5,8 @@ function PlayerCard() {
   const [xp, setXp] = useState(0)
   const [badges, setBadges] = useState([])
 
-  function NameField() {
-    return (
+  function NameField({ name, setName }) {
+  return (
       <input
         value={name}
         onChange={(e) => setName(e.target.value)}
@@ -35,7 +35,7 @@ function PlayerCard() {
       <p className="mb-2 text-sm font-bold uppercase tracking-wide text-amber-800">
         Bug hunt · Player card
       </p>
-      <NameField />
+      <NameField name={name} setName={setName} />
       <p className="mt-3 text-lg">
         <b>{shownName}</b> · {xp} XP
       </p>
