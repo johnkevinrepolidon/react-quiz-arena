@@ -25,7 +25,8 @@ P8: B, because each call to useLocalStorage creates its own separate state, so t
 Actually: No, the other component did not show it right away. Each call has its own state.
 P9: C, because each keystroke re-renders Leaderboard and StrictMode renders twice, so 3 keystrokes × 2 = 6.
 Actually: "sorting" was logged 6 times. Without useMemo, the sort runs on every render.
-P10:
+P10: B, because Header uses useContext outside the provider, so the value is null and reading difficulty from it crashes the page.
+Actually: The page went blank and the Console said it cannot read "difficulty" of null. Header was outside the provider, so useContext returned null.
 
 ## Part C · Bug hunt
 For each bug: what you saw, why it happened, and how you fixed it.
