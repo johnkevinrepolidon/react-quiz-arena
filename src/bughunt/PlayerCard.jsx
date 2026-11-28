@@ -1,20 +1,20 @@
 import { useState } from 'react'
 
+function NameField({ name, setName }) {
+  return (
+    <input
+      value={name}
+      onChange={(e) => setName(e.target.value)}
+      placeholder="Type your player name"
+      className="w-full rounded-lg border border-stone-300 px-3 py-2"
+    />
+  )
+}
+
 function PlayerCard() {
   const [name, setName] = useState('')
   const [xp, setXp] = useState(0)
   const [badges, setBadges] = useState([])
-
-  function NameField({ name, setName }) {
-  return (
-      <input
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        placeholder="Type your player name"
-        className="w-full rounded-lg border border-stone-300 px-3 py-2"
-      />
-    )
-  }
 
   function giveBonus() {
     for (let i = 0; i < 5; i++) {
