@@ -31,8 +31,8 @@ Actually: The page went blank and the Console said it cannot read "difficulty" o
 ## Part C · Bug hunt
 For each bug: what you saw, why it happened, and how you fixed it.
 
-Bug 1:
-Bug 2:
-Bug 3:
-Bug 4:
-Bug 5:
+Bug 1: The page was blank with a "Too many re-renders" error. onClick={giveBonus()} calls the function during render, which sets state and loops. Fixed with onClick={giveBonus}.
+Bug 2: The name box lost focus after every letter. NameField was defined inside PlayerCard, so it was remounted on every render. Fixed by moving NameField outside PlayerCard and passing name and setName as props.
+Bug 3: Bonus added only 1 XP. setXp(xp + 1) used the same old xp five times. Fixed with setXp((x) => x + 1).
+Bug 4: The badge appeared late. badges.push changed the state array directly, so React saw no change. Fixed with setBadges([...badges, 'Badge ' + (badges.length + 1)]).
+Bug 5: A lone 0 showed before the first badge. badges.length && ... renders 0 when empty. Fixed with badges.length > 0 &&.

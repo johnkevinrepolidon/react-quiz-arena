@@ -15,6 +15,18 @@ function Question({ question, answer, isLast, dispatch }) {
     if (answer !== null) nextRef.current.focus()
   }, [answer])
 
+  useEffect(() => {
+    function onKey(e) {
+      if (answer !== null) return
+      const n = Number(e.key)
+      if (n >= 1 && n <= question.options.length) {
+        dispatch({ type: 'answer', option: n - 1 })
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [answer, question, dispatch])
+
   let nextLabel = 'Next'
   if (isLast) nextLabel = 'Finish'
 
@@ -36,7 +48,7 @@ function Question({ question, answer, isLast, dispatch }) {
               optionClass(i, answer, question.answer)
             }
           >
-            {option}
+            {i + 1}. {option}
           </button>
         ))}
       </div>
