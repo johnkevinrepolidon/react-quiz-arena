@@ -1,14 +1,16 @@
 # React Quiz Arena: Answers
 
 Name: John Kevin M. Repolidon
-GitHub username:
+GitHub username: johnkevinrepolidon
 
 ## Part B · Predict, then run
 Write each answer BEFORE you run the code. Do not change an answer after you run it:
 a wrong prediction with a correct explanation of what really happened still earns 1 point.
 
-P1:
-P2:
+P1: B, because React StrictMode runs effects twice in development, so the fetch for questions.json runs twice.
+Actually: <how many requests you saw in the Network tab, and what you noticed>
+P2: B, because question.json doesn't exist, so res.ok is false, the code throws an error, and the catch sets the status to error, showing "Could not load the questions."
+Actually: <what the page showed after you misspelled the file name>
 P3:
 P4:
 P5:
