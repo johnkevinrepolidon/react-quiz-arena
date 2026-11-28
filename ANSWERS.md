@@ -21,7 +21,8 @@ P6: B. The status becomes finished, App stops showing <Timer>, and React runs th
 Actually: The interval stopped when the game ended. The status became finished, App stopped rendering <Timer>, and React ran the effect's cleanup, which called clearInterval. My prediction was correct.
 P7: C. 0: the timer freezes
 Actually: The timer did not freeze. It counted down 2 seconds for every real second. Without the cleanup, StrictMode ran the effect twice in development and the first interval was never cleared, so two intervals were both dispatching tick every second. My prediction was wrong, because I thought the timer would freeze, but the missing cleanup left an extra interval running.
-P8:
+P8: B, because each call to useLocalStorage creates its own separate state, so the other component won't update right away.
+Actually: No, the other component did not show it right away. Each call has its own state.
 P9:
 P10:
 
